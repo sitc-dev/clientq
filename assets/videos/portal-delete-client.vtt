@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00.000 --> 00:02.500 line:90%
+Taylor is signed in as Staff.
+Staff can remove their own waiting clients, such as Jamie.
+
+00:02.500 --> 00:04.500 line:90%
+Click Remove to delete the signup.
+Deletion is not recorded as client completion.
+
+00:04.500 --> 00:07.750 line:90%
+Review Jamie's name and the irreversible-deletion warning.
+Confirm with Remove, or choose Cancel.
+
+00:07.750 --> 00:11.000 line:90%
+Jamie leaves the waitlist and the signup record is deleted.
+Deleted signups are not tracked as completed clients.
+
+00:11.000 --> 00:17.500 line:90%
+Demo explanation: no Jamie signup remains in the database.
+Removal action logs may still exist.
+
+00:17.500 --> 00:24.280 line:90%
+Deleted signups are not kept as completed-client records.
+Use Mark as completed for a served client to retain the record.

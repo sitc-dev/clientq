@@ -1,0 +1,33 @@
+WEBVTT
+
+00:00.000 --> 00:02.500 line:90%
+Alex is signed in as Owner / business admin.
+Open Business to set Daily waitlist hours.
+
+00:02.500 --> 00:04.500 line:90%
+Choose today or a future workday.
+The hours apply only to that selected day.
+
+00:04.500 --> 00:06.500 line:90%
+Set Waitlist opens to 9:00 AM.
+All times are Eastern time.
+
+00:06.500 --> 00:08.700 line:90%
+Set Waitlist closes to 6:00 PM.
+Closing must be after opening.
+
+00:08.700 --> 00:11.500 line:90%
+Click Save waitlist hours. Daily hours saved.
+Reload Business and select the same workday.
+
+00:11.500 --> 00:14.800 line:90%
+The saved workday still shows 9:00 AM-6:00 PM.
+Other days have their own settings.
+
+00:14.800 --> 00:22.500 line:90%
+Hours control new signups; the queue stays visible.
+Staff availability and appointments are separate.
+
+00:22.500 --> 00:27.000 line:90%
+Saved: 9:00 AM-6:00 PM Eastern for this workday.
+No real tenant settings were changed.

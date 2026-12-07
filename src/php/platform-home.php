@@ -8,7 +8,8 @@ require_once __DIR__ . '/marketing-theme.php';
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ClientQ - The waitlist built for service businesses</title>
+    <title>ClientQ - Waitlist and team portal for service businesses</title>
+    <meta name="description" content="Manage your live waitlist, staff profiles, reservations, business branding, and billing with ClientQ's owner, manager, and staff portal.">
     <link rel="icon" href="/assets/clientq-logo-marketing.svg" type="image/svg+xml">
     <?php marketingTheme(); ?>
     <style>
@@ -44,74 +45,13 @@ require_once __DIR__ . '/marketing-theme.php';
             </a>
             <div class="hidden items-center gap-4 text-sm font-semibold md:flex">
                 <?php marketingProductTourMenu('dark'); ?>
+                <a href="/how-to-videos" class="text-copy hover:text-highlight">How-to videos</a>
                 <a href="/pricing" class="text-copy hover:text-highlight">View pricing</a>
                 <a href="/signup" class="marketing-metal bg-action text-white hover:bg-actionHover px-5 py-2.5 rounded-full">Sign up</a>
             </div>
-            <button id="mobileMenuButton" type="button"
-                class="inline-flex h-11 w-11 items-center justify-center border border-line text-copy hover:border-line hover:text-highlight md:hidden"
-                aria-controls="mobileMenu" aria-expanded="false" aria-label="Open navigation menu">
-                <svg id="mobileMenuOpenIcon" class="h-6 w-6" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-                    <path d="M4 7h16M4 12h16M4 17h16"/>
-                </svg>
-                <svg id="mobileMenuCloseIcon" class="hidden h-6 w-6" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-                    <path d="M6 6l12 12M18 6L6 18"/>
-                </svg>
-            </button>
-            <div id="mobileMenu"
-                class="absolute inset-x-6 top-full z-50 hidden max-h-[calc(100dvh-6rem)] overflow-y-auto rounded-2xl border border-line bg-surface p-3 text-sm font-semibold text-copy shadow-xl md:hidden">
-                <details class="group">
-                    <summary class="flex cursor-pointer list-none items-center justify-between rounded-xl px-4 py-3 hover:bg-raised hover:text-highlight">
-                        <span>Product tour</span>
-                        <svg class="h-4 w-4 transition-transform group-open:rotate-180" viewBox="0 0 20 20"
-                            fill="currentColor" aria-hidden="true">
-                            <path fill-rule="evenodd"
-                                d="M5.22 7.22a.75.75 0 011.06 0L10 10.94l3.72-3.72a.75.75 0 111.06 1.06l-4.25 4.25a.75.75 0 01-1.06 0L5.22 8.28a.75.75 0 010-1.06z"
-                                clip-rule="evenodd"/>
-                        </svg>
-                    </summary>
-                    <div class="ml-4 border-l border-line pl-3">
-                        <a href="/product-tour" class="block rounded-lg px-3 py-2.5 hover:bg-raised hover:text-highlight">Tour overview</a>
-                        <a href="/waitlist-screen" class="block rounded-lg px-3 py-2.5 hover:bg-raised hover:text-highlight">Live waitlist</a>
-                        <a href="/sign-in-screen" class="block rounded-lg px-3 py-2.5 hover:bg-raised hover:text-highlight">Client sign-in</a>
-                        <a href="/staff-profiles-screen" class="block rounded-lg px-3 py-2.5 hover:bg-raised hover:text-highlight">Staff profiles</a>
-                        <a href="/team-dashboard-screen" class="block rounded-lg px-3 py-2.5 hover:bg-raised hover:text-highlight">Galley View</a>
-                    </div>
-                </details>
-                <a href="/pricing" class="block rounded-xl px-4 py-3 hover:bg-raised hover:text-highlight">View pricing</a>
-                <a href="/signup" class="marketing-metal mt-2 block rounded-xl bg-action px-4 py-3 text-center text-white hover:bg-actionHover">Sign up</a>
-            </div>
+            <?php marketingMobileMenu(); ?>
         </nav>
     </header>
-
-        <script>
-            (() => {
-                const button = document.getElementById('mobileMenuButton');
-                const menu = document.getElementById('mobileMenu');
-                const openIcon = document.getElementById('mobileMenuOpenIcon');
-                const closeIcon = document.getElementById('mobileMenuCloseIcon');
-
-                function setMenuOpen(open) {
-                    button.setAttribute('aria-expanded', open ? 'true' : 'false');
-                    button.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
-                    menu.classList.toggle('hidden', !open);
-                    openIcon.classList.toggle('hidden', open);
-                    closeIcon.classList.toggle('hidden', !open);
-                }
-
-                button.addEventListener('click', () => {
-                    setMenuOpen(button.getAttribute('aria-expanded') !== 'true');
-                });
-
-                document.addEventListener('keydown', (event) => {
-                    if (event.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') {
-                        setMenuOpen(false);
-                        button.focus();
-                    }
-                });
-            })();
-        </script>
 
     <section class="marketing-grid overflow-hidden border-b border-line bg-canvas text-heading">
         <div id="tenantPhotoCarousel" class="relative mx-auto flex max-w-7xl flex-col gap-8 px-6 py-10 lg:grid lg:grid-cols-2 lg:items-stretch lg:gap-x-12 lg:py-16">
@@ -146,21 +86,21 @@ require_once __DIR__ . '/marketing-theme.php';
             </div>
             <div class="order-1 min-w-0">
                 <section class="max-w-xl py-4 lg:py-6">
-                    <p class="text-highlight font-semibold mb-4">A better front door for your business</p>
+                    <p class="text-highlight font-semibold mb-4">Your client waitlist. Your team's portal.</p>
                     <h1 class="text-4xl lg:text-6xl font-bold leading-tight tracking-tight mb-6">
-                        Keep clients informed and your team moving.
+                        One portal to keep your service day moving.
                     </h1>
                     <p class="text-xl text-copy max-w-2xl mb-8">
-                        ClientQ gives barbershops, salons, clinics, repair shops, and other service businesses a branded online waitlist and staff portal.
+                        Give clients a branded online waitlist and your team one place to manage queues, profiles, and availability. Owners stay in control of users, business settings, and billing, with appointment scheduling available for teams that need it.
                     </p>
                     <div class="flex flex-wrap gap-3">
-                        <a href="/product-tour" class="marketing-metal bg-action text-white hover:bg-actionHover px-6 py-3 rounded-full font-semibold">Take the product tour</a>
+                        <a href="/business-portal" class="marketing-metal bg-action text-white hover:bg-actionHover px-6 py-3 rounded-full font-semibold">Explore the portal</a>
                         <a href="/pricing" class="marketing-metal bg-steel text-white hover:bg-steelHover px-6 py-3 rounded-full font-semibold">View pricing</a>
                     </div>
                     <div class="mt-9 grid max-w-lg grid-cols-3 gap-3 text-sm">
                         <div class="rounded-2xl border border-line bg-canvas p-3">
-                            <strong class="block text-sm text-heading">Any device</strong>
-                            <span class="text-xs text-copy">Easy client access</span>
+                            <strong class="block text-sm text-heading">One portal</strong>
+                            <span class="text-xs text-copy">Owner, manager, staff</span>
                         </div>
                         <div class="rounded-2xl border border-line bg-canvas p-3">
                             <strong class="block text-sm text-heading">Your brand</strong>
@@ -168,7 +108,7 @@ require_once __DIR__ . '/marketing-theme.php';
                         </div>
                         <div class="rounded-2xl border border-line bg-canvas p-3">
                             <strong class="block text-sm text-heading">Live queue</strong>
-                            <span class="text-xs text-copy">Real-time updates</span>
+                            <span class="text-xs text-copy">Client and team views</span>
                         </div>
                     </div>
                     <div class="mt-7 flex flex-col items-start gap-3 border-t border-line pt-5">
@@ -365,30 +305,55 @@ require_once __DIR__ . '/marketing-theme.php';
             </div>
         </section>
 
-        <section class="max-w-6xl mx-auto px-6 py-20">
+        <section id="portal" aria-labelledby="portalHeading" class="scroll-mt-28 max-w-6xl mx-auto px-6 py-20">
             <div class="text-center max-w-2xl mx-auto mb-12">
-                <p class="text-highlight font-semibold">Built around your business</p>
-                <h2 class="text-3xl lg:text-4xl font-bold mt-2">One place for clients, employees, and owners</h2>
+                <p class="text-highlight font-semibold">Inside the ClientQ portal</p>
+                <h2 id="portalHeading" class="text-3xl lg:text-4xl font-bold mt-2">The tools your team needs, with the access each role needs</h2>
+                <p class="mt-4 text-copy">Owners, managers, and staff sign in through your business's ClientQ address. Each person sees the tools their role allows, while clients use your public waitlist and sign-up page.</p>
             </div>
             <div class="grid md:grid-cols-3 gap-6">
                 <article class="bg-surface border-2 border-line rounded-3xl p-6 shadow-sm">
-                    <div class="marketing-metal w-12 h-12 bg-action rounded-2xl mb-5"></div>
-                    <h3 class="text-xl font-bold mb-2">Branded client experience</h3>
-                    <p class="text-copy">Use your business name, logo, and dedicated ClientQ address for a professional waitlist.</p>
-                    <a href="/waitlist-screen" class="mt-4 inline-block font-semibold text-highlight hover:underline">Explore the waitlist &rarr;</a>
+                    <p class="text-sm font-semibold text-highlight mb-3">Waitlist</p>
+                    <h3 class="text-xl font-bold mb-2">Keep the queue moving</h3>
+                    <p class="text-copy">Track waiting clients, staff assignments, party sizes, and wait times. Complete or remove entries according to each user's access level, while clients follow the live public queue.</p>
+                    <a href="/portal-waitlist-screen" class="mt-4 inline-block font-semibold text-highlight hover:underline">Explore portal waitlist tools &rarr;</a>
                 </article>
                 <article class="bg-surface border-2 border-line rounded-3xl p-6 shadow-sm">
-                    <div class="marketing-metal w-12 h-12 bg-steel rounded-2xl mb-5"></div>
-                    <h3 class="text-xl font-bold mb-2">Employee profiles</h3>
-                    <p class="text-copy">Maintain employee information, logins, service details, and individual queues.</p>
-                    <a href="/staff-profiles-screen" class="mt-4 inline-block font-semibold text-highlight hover:underline">Explore staff profiles &rarr;</a>
+                    <p class="text-sm font-semibold text-highlight mb-3">My Profile</p>
+                    <h3 class="text-xl font-bold mb-2">Give every team member a home base</h3>
+                    <p class="text-copy">Update your own experience, public photo, private contact details, and password. Set date-specific waitlist availability or mark a day off, independently of your appointment schedule.</p>
+                    <a href="/portal-profile-screen" class="mt-4 inline-block font-semibold text-highlight hover:underline">Explore My Profile &rarr;</a>
                 </article>
                 <article class="bg-surface border-2 border-line rounded-3xl p-6 shadow-sm">
-                    <div class="marketing-metal w-12 h-12 bg-raised rounded-2xl mb-5"></div>
-                    <h3 class="text-xl font-bold mb-2">Galley View</h3>
-                    <p class="text-copy">Show your branded waitlist on a shared display with staff assignments, wait times, and automatic page rotation.</p>
-                    <a href="/team-dashboard-screen" class="mt-4 inline-block font-semibold text-highlight hover:underline">Explore Galley View &rarr;</a>
+                    <p class="text-sm font-semibold text-highlight mb-3">Reservations</p>
+                    <h3 class="text-xl font-bold mb-2">Make room for appointments</h3>
+                    <p class="text-copy">Each team member sets their own working days, appointment hours, and booking window, then views or cancels their reservations. Clients book available times from your public sign-up page.</p>
+                    <p class="mt-4 text-sm text-muted">Included with Select and Premier. Optional on Essentials for +$5/month.</p>
+                    <a href="/portal-reservations-screen" class="mt-4 inline-block font-semibold text-highlight hover:underline">Explore reservations &rarr;</a>
                 </article>
+                <article class="bg-surface border-2 border-line rounded-3xl p-6 shadow-sm">
+                    <p class="text-sm font-semibold text-highlight mb-3">Users</p>
+                    <h3 class="text-xl font-bold mb-2">Bring your team on board</h3>
+                    <p class="text-copy">Owners invite and manage Owner, Manager, and Staff accounts. Managers manage Staff accounts only. New users receive an emailed temporary password and set a new one at first login.</p>
+                    <a href="/portal-users-screen" class="mt-4 inline-block font-semibold text-highlight hover:underline">Explore users &amp; access levels &rarr;</a>
+                </article>
+                <article class="bg-surface border-2 border-line rounded-3xl p-6 shadow-sm">
+                    <p class="text-sm font-semibold text-highlight mb-3">Business &middot; Owner-only</p>
+                    <h3 class="text-xl font-bold mb-2">Make ClientQ your own</h3>
+                    <p class="text-copy">Upload your logo, choose your primary and accent colors, and set daily waitlist opening and closing hours or closed days. Your branding carries through the public waitlist and staff portal.</p>
+                    <a href="/portal-business-screen" class="mt-4 inline-block font-semibold text-highlight hover:underline">Explore business settings &rarr;</a>
+                </article>
+                <article class="bg-surface border-2 border-line rounded-3xl p-6 shadow-sm">
+                    <p class="text-sm font-semibold text-highlight mb-3">Invoices &amp; Payments &middot; Owner-only</p>
+                    <h3 class="text-xl font-bold mb-2">Keep billing within reach</h3>
+                    <p class="text-copy">Review business invoices, payment status, and your plan from the portal. Access your subscription provider's management tools; card subscribers can also manage saved subscription cards in My Profile.</p>
+                    <a href="/portal-billing-screen" class="mt-4 inline-block font-semibold text-highlight hover:underline">Explore invoices &amp; payments &rarr;</a>
+                </article>
+            </div>
+            <div class="mt-8 rounded-2xl border border-line bg-surface p-6 text-copy">
+                <h3 class="font-bold text-heading">A connected client experience</h3>
+                <p class="mt-2">Share your business's sign-up link or downloadable QR code, let clients browse staff profiles, and display the branded queue on a shared screen with Galley View's automatic page rotation.</p>
+                <a href="/product-tour" class="mt-4 inline-block font-semibold text-highlight hover:underline">Tour the client-facing screens &rarr;</a>
             </div>
         </section>
 
@@ -396,9 +361,9 @@ require_once __DIR__ . '/marketing-theme.php';
             <div class="max-w-6xl mx-auto grid gap-10 px-6 py-16 lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:py-20">
                 <div>
                     <p class="font-semibold text-highlight">One system, your identity</p>
-                    <h2 class="mt-2 text-3xl font-bold lg:text-4xl">Your tenant site feels like part of your business</h2>
+                    <h2 class="mt-2 text-3xl font-bold lg:text-4xl">Your business site and portal share your identity</h2>
                     <p class="mt-5 text-lg text-copy">ClientQ combines your public sign-up page, live waitlist, and team tools without forcing every business into the same look.</p>
-                    <a href="/product-tour" class="marketing-metal mt-7 inline-block rounded-full bg-action px-6 py-3 font-semibold text-white hover:bg-actionHover">See every screen</a>
+                    <a href="/product-tour" class="marketing-metal mt-7 inline-block rounded-full bg-action px-6 py-3 font-semibold text-white hover:bg-actionHover">Tour the client experience</a>
                 </div>
                 <figure class="rounded-[2rem] border border-line bg-gradient-to-br from-surface to-raised p-4 shadow-xl sm:p-7">
                     <img src="/assets/tenant-showcase.svg"
@@ -411,7 +376,7 @@ require_once __DIR__ . '/marketing-theme.php';
 
         <section class="marketing-grid border-t border-line bg-gradient-to-r from-surface to-canvas">
             <div class="max-w-4xl mx-auto px-6 py-16 text-center">
-                <h2 class="text-3xl font-bold mb-4">Ready to make waiting easier?</h2>
+                <h2 class="text-3xl font-bold mb-4">Ready to bring your team into one portal?</h2>
                 <p class="text-heading/80 mb-7">Choose the plan that fits your team and create your business portal.</p>
                 <a href="/pricing" class="marketing-metal inline-block bg-action text-white px-7 py-3 rounded-full font-semibold hover:bg-actionHover">Compare plans</a>
             </div>

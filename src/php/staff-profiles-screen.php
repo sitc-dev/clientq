@@ -49,7 +49,7 @@ $preview = <<<'HTML'
 HTML;
 
 marketingScreenPage(
-    'Public client experience',
+    'Waitlist | Public client experience',
     'Staff Profiles Screen',
     'Staff profiles help clients choose the right team member by presenting the business information maintained by the owner in a compact, mobile-friendly directory.',
     [

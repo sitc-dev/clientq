@@ -41,7 +41,7 @@ $preview = <<<'HTML'
 HTML;
 
 marketingScreenPage(
-    'Public client experience',
+    'Waitlist | Public client experience',
     'Live Waitlist Screen',
     'The waitlist gives clients a simple, branded view of who is waiting, which staff member they selected, and how long each visit has been in the queue.',
     [

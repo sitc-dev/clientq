@@ -2,6 +2,7 @@
 
 require_once dirname(__DIR__, 2) . '/lib/database-errors.php';
 require_once dirname(__DIR__, 2) . '/lib/staff-access.php';
+require_once dirname(__DIR__, 2) . '/lib/mobile-auth.php';
 
 define('DB_HOST', getenv('CLIENTQ_DB_HOST') ?: 'localhost');
 define('DB_PORT', getenv('CLIENTQ_DB_PORT') ?: '3306');
@@ -436,6 +437,17 @@ function staffDisplayName(array $staff): string {
     return $firstName === false ? '' : $firstName;
 }
 
+function startStaffSession(array $staff, int $businessId): void {
+    session_regenerate_id(true);
+    $_SESSION['staff_id'] = $staff['id'];
+    $_SESSION['business_id'] = $businessId;
+    $_SESSION['username'] = $staff['username'];
+    $_SESSION['goes_by'] = $staff['goes_by'];
+    $_SESSION['role'] = $staff['role'];
+    $_SESSION['staff_password_version'] = (int)$staff['password_version'];
+    unset($_SESSION['mobile_device_hash']);
+}
+
 function getSessionStaff(): ?array {
     static $loaded = false;
     static $staff = null;
@@ -457,6 +469,10 @@ function getSessionStaff(): ?array {
     $stmt->execute([':id' => $_SESSION['staff_id']]);
     $staff = $stmt->fetch() ?: null;
     if ($staff !== null && (int)($_SESSION['staff_password_version'] ?? 0) !== (int)$staff['password_version']) {
+        $staff = null;
+    }
+    if ($staff !== null && isset($_SESSION['mobile_device_hash'])
+        && !mobileDeviceSessionValid(getTenantDB(), $_SESSION['mobile_device_hash'], $staff)) {
         $staff = null;
     }
     if ($staff !== null && !empty($staff['must_change_password'])) {

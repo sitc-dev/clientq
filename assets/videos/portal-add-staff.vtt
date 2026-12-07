@@ -1,0 +1,29 @@
+WEBVTT
+
+00:00.000 --> 00:02.000 line:90%
+Alex is signed in as Owner / business admin.
+Open Users to add a team member.
+
+00:02.000 --> 00:06.000 line:90%
+An Owner can add another Owner (business admin),
+a Manager, or a Staff user.
+
+00:06.000 --> 00:13.000 line:90%
+Choose Staff for this example.
+Enter Jamie's name, email, position, and profile details.
+
+00:13.000 --> 00:15.000 line:90%
+Click Add User. ClientQ creates the account
+and sends a temporary-password invitation.
+
+00:15.000 --> 00:21.000 line:90%
+Jamie appears in the user list as Staff.
+Invitation delivery is simulated. First login requires a new password.
+
+00:21.000 --> 00:28.600 line:90%
+Owners can add another business admin or a Staff user.
+Managers can add Staff only.
+
+00:28.600 --> 00:34.600 line:90%
+Owners can add Owner, Manager, or Staff users.
+New users change their password; email is simulated.

@@ -1,0 +1,37 @@
+WEBVTT
+
+00:00.000 --> 00:02.600 line:90%
+Alex is signed in as Owner / business admin.
+Open Business to update the business branding.
+
+00:02.600 --> 00:04.400 line:90%
+Find the business logo and color settings.
+Choose a PNG, JPEG, or WebP logo up to 2 MB.
+
+00:04.400 --> 00:07.600 line:90%
+Selecting the logo previews the image and suggests its colors.
+Click Upload Logo to save it.
+
+00:07.600 --> 00:10.700 line:90%
+The logo is saved and appears in the portal header.
+You can also change colors without uploading another logo.
+
+00:10.700 --> 00:15.100 line:90%
+Choose Primary and Accent colors.
+Click Save colors.
+
+00:15.100 --> 00:19.500 line:90%
+Business colors updated.
+After the reload, the saved logo and colors remain applied.
+
+00:19.500 --> 00:23.000 line:90%
+The public waitlist uses the same saved business logo and colors.
+All business data in this demonstration is fictional.
+
+00:23.000 --> 00:30.000 line:90%
+Owner-only branding is shared across ClientQ.
+Colors save independently and adjust for readability.
+
+00:30.000 --> 00:35.760 line:90%
+Your saved branding is visible on the public waitlist and portal.
+No real tenant settings were changed.

@@ -7,10 +7,13 @@ CREATE TABLE IF NOT EXISTS businesses (
     plan ENUM('starter', 'growth', 'pro') NOT NULL DEFAULT 'growth',
     appointments_enabled TINYINT(1) NOT NULL DEFAULT 0,
     is_active TINYINT(1) NOT NULL DEFAULT 1,
+    industry VARCHAR(40) NOT NULL DEFAULT 'other',
+    is_publicly_listed TINYINT(1) NOT NULL DEFAULT 0,
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY (id),
     UNIQUE KEY uq_businesses_slug (slug),
-    UNIQUE KEY uq_businesses_database_name (database_name)
+    UNIQUE KEY uq_businesses_database_name (database_name),
+    KEY idx_businesses_mobile_directory (is_active, is_publicly_listed, industry, name)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS tenant_status_pages (

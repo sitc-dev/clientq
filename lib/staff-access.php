@@ -2,6 +2,13 @@
 
 const STAFF_ACCESS_LEVELS = ['owner' => 'Owner', 'manager' => 'Manager', 'staff' => 'Staff'];
 
+function authenticateStaff(PDO $db, string $email, string $password): ?array {
+    $stmt = $db->prepare('SELECT * FROM staff WHERE username = ? AND is_active = 1');
+    $stmt->execute([$email]);
+    $staff = $stmt->fetch(PDO::FETCH_ASSOC);
+    return $staff !== false && password_verify($password, $staff['password_hash']) ? $staff : null;
+}
+
 function staffAccessLabel(array $staff): string {
     if (!isset(STAFF_ACCESS_LEVELS[$staff['role']])) {
         throw new LogicException('Unknown staff access level.');

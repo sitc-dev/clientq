@@ -2,6 +2,7 @@
 
 require_once __DIR__ . '/auth.php';
 require_once __DIR__ . '/layout.php';
+require_once __DIR__ . '/../lib/mobile-directory.php';
 requireOwner();
 header('Cache-Control: no-store');
 
@@ -9,6 +10,18 @@ $staff = getLoggedInStaff();
 $logoUrl = businessLogoUrl();
 $theme = businessTheme();
 $csrfToken = platformCsrfToken();
+try {
+    $directoryStmt = getDB()->prepare('SELECT industry, is_publicly_listed FROM businesses WHERE id = ?');
+    $directoryStmt->execute([tenantId()]);
+    $directory = $directoryStmt->fetch();
+    if ($directory === false) {
+        throw new RuntimeException('Business directory settings are missing.');
+    }
+} catch (Throwable $e) {
+    clientqLog('ClientQ mobile directory settings failed: ' . $e->getMessage());
+    http_response_code(500);
+    exit('Business directory settings are temporarily unavailable.');
+}
 
 adminHeader('Business Settings', $staff, 'business');
 ?>
@@ -52,7 +65,6 @@ adminHeader('Business Settings', $staff, 'business');
                     </div>
                     <button id="saveThemeButton" type="submit" class="w-full bg-accent text-white py-3 rounded-lg font-semibold hover:bg-accentDark transition">Save colors</button>
                 </form>
-
                 <form id="logoForm" class="space-y-4">
                     <input type="file" id="logo" name="logo" required accept="image/png,image/jpeg,image/webp"
                         class="block w-full text-sm border rounded-lg file:border-0 file:bg-gray-100 file:px-4 file:py-3 file:mr-4">
@@ -61,12 +73,55 @@ adminHeader('Business Settings', $staff, 'business');
                         Upload Logo
                     </button>
                 </form>
+                <form id="directoryForm" class="mt-8 space-y-4 border-t pt-6">
+                    <h2 class="text-lg font-bold text-gray-800">ClientQ mobile directory</h2>
+                    <p class="text-sm text-gray-500">Listing is optional. Only active businesses that opt in appear in the app's public search. Clients can save your business and open its waitlist.</p>
+                    <div>
+                        <label for="directoryIndustry" class="mb-1 block text-sm font-semibold text-gray-700">Industry</label>
+                        <select id="directoryIndustry" class="w-full rounded-lg border px-3 py-2">
+                            <?php foreach (MOBILE_INDUSTRIES as $id => $label): ?>
+                            <option value="<?= htmlspecialchars($id) ?>" <?= $directory['industry'] === $id ? 'selected' : '' ?>><?= htmlspecialchars($label) ?></option>
+                            <?php endforeach; ?>
+                        </select>
+                    </div>
+                    <label class="flex items-start gap-3 text-sm text-gray-700">
+                        <input id="directoryListed" type="checkbox" class="mt-1" <?= $directory['is_publicly_listed'] ? 'checked' : '' ?>>
+                        <span>Show this business in public ClientQ app searches.</span>
+                    </label>
+                    <button id="saveDirectoryButton" type="submit" class="w-full rounded-lg bg-accent py-3 font-semibold text-white transition hover:bg-accentDark">Save directory settings</button>
+                </form>
+
             </div>
         </div>
 
         <script src="/assets/logo-palette.js"></script>
         <script>
             const csrfToken = <?= json_encode($csrfToken) ?>;
+            document.getElementById('directoryForm').addEventListener('submit', async event => {
+                event.preventDefault();
+                const button = document.getElementById('saveDirectoryButton');
+                button.disabled = true;
+                button.textContent = 'Saving...';
+                try {
+                    const response = await fetch('api/mobile-directory', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            csrf_token: csrfToken,
+                            industry: document.getElementById('directoryIndustry').value,
+                            is_publicly_listed: document.getElementById('directoryListed').checked
+                        })
+                    });
+                    const data = await response.json();
+                    if (!response.ok || !data.success) throw new Error(data.error || 'Directory settings could not be saved.');
+                    showMessage('Mobile directory settings updated.', true);
+                } catch (error) {
+                    showMessage(error.message || 'Directory settings could not be saved. Please try again.', false);
+                } finally {
+                    button.disabled = false;
+                    button.textContent = 'Save directory settings';
+                }
+            });
             const primaryInput = document.getElementById('themePrimary');
             const accentInput = document.getElementById('themeAccent');
             function updateColorLabels() {

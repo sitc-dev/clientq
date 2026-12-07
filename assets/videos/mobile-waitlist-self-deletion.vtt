@@ -1,0 +1,40 @@
+WEBVTT
+
+00:00.000 --> 00:05.200
+Start with Jamie's confirmation text.
+Tap the Delete this sign-up link.
+
+00:05.200 --> 00:08.800
+Enter the phone number Jamie used to sign up.
+Opening the link alone does not delete anything.
+
+00:08.800 --> 00:12.100
+Tap Send Verification Code.
+A new six-digit code is required.
+
+00:12.100 --> 00:16.800
+Read the simulated verification text: 123456.
+This is not the original signup confirmation code.
+
+00:16.800 --> 00:19.500
+Enter the six-digit code and tap Verify Code.
+
+00:19.500 --> 00:21.300
+With the phone verified, tap Delete My Sign-Up.
+
+00:21.300 --> 00:25.100
+Review Jamie's name and confirmation code Q7M2K9.
+Deletion cannot be undone.
+
+00:25.100 --> 00:28.000
+Tap Confirm Deletion.
+Then tap Back to Waitlist.
+
+00:28.000 --> 00:33.920 line:10%
+Jamie self-deleted.
+Other clients remain on the waitlist. Demo data only.
+
+00:33.920 --> 00:39.920 line:10%
+Verify the signup phone.
+Use the new SMS verification code.
+Confirm deletion. Jamie self-deleted.

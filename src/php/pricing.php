@@ -10,7 +10,7 @@ if (!isPlatformHost()) {
 }
 
 $plans = [
-    ['id' => 'starter', 'name' => planDisplayName('starter'), 'price' => '39', 'description' => 'For independent professionals and small teams.', 'features' => ['Up to 10 employee profiles', 'Waitlist branded with your logo', 'Owner and employee portal', 'Phone-based client sign-in', 'Optional appointment scheduling: +$5/month ($44/month total)']],
+    ['id' => 'starter', 'name' => planDisplayName('starter'), 'price' => '39', 'description' => 'For independent professionals and small teams.', 'features' => ['Up to 10 employee profiles', 'Waitlist and portal branded with your logo and colors', 'Owner, manager, and staff access levels', 'Live queue management and staff availability', 'Personal profiles and team invitations', 'Owner-only business settings and billing tools', 'Phone-based client sign-in and downloadable QR code', 'Galley View for shared waitlist displays', 'Optional appointment scheduling: +$5/month ($44/month total)']],
     ['id' => 'growth', 'name' => planDisplayName('growth'), 'price' => '64', 'description' => 'For busy service businesses with growing teams.', 'features' => ['Up to 25 employee profiles', 'Everything in Essentials', 'Appointment scheduling included'], 'featured' => true],
     ['id' => 'pro', 'name' => planDisplayName('pro'), 'price' => '99', 'description' => 'For established service businesses with larger teams.', 'features' => ['Up to 50 employee profiles', 'Everything in Select']],
 ];
@@ -26,15 +26,17 @@ $plans = [
 </head>
 <body class="marketing-grid bg-canvas text-heading min-h-screen">
     <header class="sticky top-0 z-50 border-b border-line bg-surface/95 backdrop-blur">
-        <nav class="max-w-6xl mx-auto px-6 py-5 flex flex-wrap items-center justify-between gap-4">
+        <nav class="relative max-w-6xl mx-auto px-6 py-5 flex flex-wrap items-center justify-between gap-4">
             <a href="/" aria-label="clientQ home">
                 <img src="/assets/clientq-logo-marketing.svg" alt="clientQ" class="h-11 w-auto">
             </a>
-            <div class="flex items-center gap-5 text-sm font-semibold">
+            <div class="hidden flex-wrap items-center gap-x-5 gap-y-3 text-sm font-semibold md:flex">
                 <?php marketingProductTourMenu('dark'); ?>
+                <a href="/how-to-videos" class="text-copy hover:text-highlight">How-to videos</a>
                 <a href="/pricing" class="text-highlight">View pricing</a>
                 <a href="/signup" class="marketing-metal bg-action text-white px-5 py-2.5 rounded-full hover:bg-actionHover">Sign up</a>
             </div>
+            <?php marketingMobileMenu('pricing'); ?>
         </nav>
     </header>
 
@@ -42,7 +44,8 @@ $plans = [
         <div class="text-center max-w-2xl mx-auto mb-14">
             <p class="text-highlight font-semibold">Simple monthly pricing</p>
             <h1 class="text-4xl lg:text-5xl font-bold mt-2">Choose the right ClientQ</h1>
-            <p class="text-copy mt-4">Start with the plan that fits your current team. Billing integration can be connected before production launch.</p>
+            <p class="text-copy mt-4">Every plan includes your branded waitlist and team portal. Choose your team size, then add appointment scheduling on Essentials or get it included with Select and Premier.</p>
+            <a href="/business-portal" class="mt-4 inline-block font-semibold text-highlight hover:underline">Explore what's inside the portal &rarr;</a>
         </div>
 
         <div class="grid lg:grid-cols-3 gap-6 items-stretch">

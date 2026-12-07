@@ -42,7 +42,7 @@ $preview = <<<'HTML'
 HTML;
 
 marketingScreenPage(
-    'A waitlist built for shared displays',
+    'Waitlist | Shared displays',
     'Galley View',
     'Display your branded waitlist on a full-width screen so everyone can see client order, staff assignments, wait times, and party sizes at a glance.',
     [
@@ -59,5 +59,5 @@ marketingScreenPage(
     ],
     $preview,
     ['href' => '/staff-profiles-screen', 'label' => 'Staff profiles'],
-    ['href' => '/product-tour', 'label' => 'Tour overview']
+    ['href' => '/business-portal', 'label' => 'Portal overview']
 );

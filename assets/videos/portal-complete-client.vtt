@@ -1,0 +1,21 @@
+WEBVTT
+
+00:00.000 --> 00:02.500 line:90%
+Taylor is signed in as Staff. Jamie is assigned to Taylor.
+Staff can complete their own or First available clients.
+
+00:02.500 --> 00:04.500 line:90%
+After serving Jamie, click Mark as completed.
+Completion keeps the signup record.
+
+00:04.500 --> 00:07.500 line:90%
+Jamie leaves the active waitlist.
+ClientQ keeps the completed signup record as inactive.
+
+00:07.500 --> 00:16.500 line:90%
+Demo explanation, not a portal report:
+the isolated database still contains Jamie's inactive signup.
+
+00:16.500 --> 00:20.920 line:90%
+Mark as completed keeps the client record.
+Remove deletes the signup instead.

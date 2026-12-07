@@ -19,15 +19,17 @@ function marketingTourHeader(string $title, string $description, string $active 
 </head>
 <body class="marketing-grid min-h-screen bg-canvas text-heading">
     <nav class="sticky top-0 z-50 border-b border-line bg-surface/95 backdrop-blur">
-        <div class="max-w-6xl mx-auto px-6 py-5 flex flex-wrap items-center justify-between gap-4">
+        <div class="relative max-w-6xl mx-auto px-6 py-5 flex flex-wrap items-center justify-between gap-4">
             <a href="/" aria-label="ClientQ home">
                 <img src="/assets/clientq-logo-marketing.svg" alt="ClientQ" class="h-11 w-auto">
             </a>
-            <div class="flex items-center gap-5 text-sm font-semibold">
+            <div class="hidden flex-wrap items-center gap-x-5 gap-y-3 text-sm font-semibold md:flex">
                 <?php marketingProductTourMenu('dark', $active === 'tour'); ?>
+                <a href="/how-to-videos" class="<?= $active === 'videos' ? 'text-highlight' : 'text-copy hover:text-highlight' ?>">How-to videos</a>
                 <a href="/pricing" class="<?= $active === 'pricing' ? 'text-highlight' : 'text-copy hover:text-highlight' ?>">View pricing</a>
                 <a href="/signup" class="marketing-metal rounded-full bg-action px-5 py-2.5 text-white hover:bg-actionHover">Sign up</a>
             </div>
+            <?php marketingMobileMenu($active); ?>
         </div>
     </nav>
     <?php
@@ -77,7 +79,7 @@ function marketingScreenPage(
             <div class="grid gap-12 lg:grid-cols-2 lg:items-start">
                 <div>
                     <p class="font-semibold text-highlight">What this screen does</p>
-                    <h2 class="mt-2 text-3xl font-bold">Built for a faster, clearer visit</h2>
+                    <h2 class="mt-2 text-3xl font-bold">Built for a smoother service day</h2>
                     <div class="mt-8 grid gap-4">
                         <?php foreach ($features as $index => $feature): ?>
                         <article class="marketing-metal rounded-2xl border p-5 <?= $metalStyles[$index % count($metalStyles)] ?>">

@@ -31,18 +31,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $error = 'Please enter your email address and password.';
     } else {
         $db = getTenantDB();
-        $stmt = $db->prepare("SELECT id, goes_by, username, password_hash, password_version, must_change_password, role FROM staff WHERE username = :username AND is_active = 1");
-        $stmt->execute([':username' => $username]);
-        $staff = $stmt->fetch();
+        $staff = authenticateStaff($db, $username, $password);
 
-        if ($staff && password_verify($password, $staff['password_hash'])) {
-            session_regenerate_id(true);
-            $_SESSION['staff_id'] = $staff['id'];
-            $_SESSION['business_id'] = $businessId;
-            $_SESSION['username'] = $staff['username'];
-            $_SESSION['goes_by'] = $staff['goes_by'];
-            $_SESSION['role'] = $staff['role'];
-            $_SESSION['staff_password_version'] = (int)$staff['password_version'];
+        if ($staff !== null) {
+            startStaffSession($staff, $businessId);
             header('Location: ' . (!empty($staff['must_change_password']) ? 'set-password' : 'dashboard'));
             exit;
         } else {

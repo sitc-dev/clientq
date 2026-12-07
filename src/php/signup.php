@@ -34,15 +34,17 @@ $csrfToken = platformCsrfToken();
 </head>
 <body class="marketing-grid bg-canvas bg-gradient-to-br from-canvas via-surface to-raised text-heading min-h-screen">
     <header class="sticky top-0 z-50 border-b border-line bg-surface/95 backdrop-blur">
-        <nav class="max-w-6xl mx-auto px-6 py-5 flex flex-wrap items-center justify-between gap-4">
+        <nav class="relative max-w-6xl mx-auto px-6 py-5 flex flex-wrap items-center justify-between gap-4">
             <a href="/" aria-label="clientQ home">
                 <img src="/assets/clientq-logo-marketing.svg" alt="clientQ" class="h-11 w-auto">
             </a>
-            <div class="flex items-center gap-5 text-sm font-semibold">
+            <div class="hidden flex-wrap items-center gap-x-5 gap-y-3 text-sm font-semibold md:flex">
                 <?php marketingProductTourMenu('light'); ?>
+                <a href="/how-to-videos" class="text-copy hover:text-highlight">How-to videos</a>
                 <a href="/pricing" class="text-copy hover:text-highlight">View pricing</a>
                 <a href="/signup" class="marketing-metal rounded-full bg-action px-5 py-2.5 text-white hover:bg-actionHover">Sign up</a>
             </div>
+            <?php marketingMobileMenu(); ?>
         </nav>
     </header>
 

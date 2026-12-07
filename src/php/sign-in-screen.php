@@ -54,7 +54,7 @@ $preview = <<<'HTML'
 HTML;
 
 marketingScreenPage(
-    'Public client experience',
+    'Waitlist | Public client experience',
     'Client Sign-In Screen',
     'The mobile-friendly sign-in screen collects the information a service team needs while keeping the process quick enough for a front desk, kiosk, or QR code.',
     [
